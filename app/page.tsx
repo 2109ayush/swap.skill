@@ -1,69 +1,106 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import { Header } from "@/components/header"
+import type { JSX } from "react"
+
+export default function Home(): JSX.Element {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900 transition-colors duration-200">
+      <Header />
+
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="py-20 px-6 sm:py-32 flex flex-col items-center text-center max-w-5xl mx-auto">
+          <h1 className="text-5xl sm:text-7xl font-extrabold text-gray-900 dark:text-white tracking-tight leading-tight">
+            Unlock New Skills Through <br />
+            <span className="text-primary bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
+              Peer Exchange
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-8 text-xl text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
+            SkillSwap is a peer-to-peer platform where students exchange knowledge.
+            No money involved—just your skills, your time, and a community of learners.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+          <div className="mt-12 flex flex-col sm:flex-row gap-4">
+            <a
+              href="/marketplace"
+              className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-lg shadow-lg shadow-blue-200 dark:shadow-none transition-all hover:scale-105"
+            >
+              Explore Marketplace
+            </a>
+            <a
+              href="/mentor"
+              className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 rounded-xl font-bold text-lg transition-all"
+            >
+              Become a Mentor
+            </a>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section className="py-20 bg-gray-50 dark:bg-gray-800/50">
+          <div className="max-w-7xl mx-auto px-6">
+            <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-16">
+              How SkillSwap Works
+            </h2>
+
+            <div className="grid md:grid-cols-3 gap-12">
+              <div className="p-8 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm transition-transform hover:shadow-md">
+                <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center rounded-xl mb-6">
+                  <span className="text-2xl">🔍</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Discover Skills</h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Browse our marketplace to find peers offering mentorship in everything from Python to Piano.
+                </p>
+              </div>
+
+              <div className="p-8 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm transition-transform hover:shadow-md">
+                <div className="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center rounded-xl mb-6">
+                  <span className="text-2xl">⏳</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Exchange Time</h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Book sessions using your token balance. Earn more tokens by mentoring others in your areas of expertise.
+                </p>
+              </div>
+
+              <div className="p-8 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm transition-transform hover:shadow-md">
+                <div className="w-14 h-14 bg-green-100 dark:bg-green-900/30 flex items-center justify-center rounded-xl mb-6">
+                  <span className="text-2xl">🚀</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Grow Together</h3>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Track your learning progress, receive ratings, and build your reputation as a trusted mentor.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-24 text-center">
+          <div className="max-w-4xl mx-auto px-6 py-16 bg-gradient-to-r from-blue-600 to-indigo-700 rounded-[3rem] shadow-2xl text-white">
+            <h2 className="text-4xl font-bold mb-6">Ready to swap skills?</h2>
+            <p className="text-xl text-blue-100 mb-10 max-w-xl mx-auto">
+              Join Ayush and 100+ other students sharing their knowledge today.
+            </p>
+            <a
+              href="/marketplace"
+              className="px-10 py-5 bg-white text-blue-700 rounded-2xl font-bold text-xl hover:bg-blue-50 transition-all shadow-lg"
+            >
+              Get Started Now
+            </a>
+          </div>
+        </section>
       </main>
+
+      <footer className="py-12 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 text-center text-gray-500 dark:text-gray-400">
+        <div className="max-w-7xl mx-auto px-6">
+          <p>© 2026 SkillSwap | Created by Ayush Kumar (2601040072)</p>
+        </div>
+      </footer>
     </div>
-  );
+  )
 }
